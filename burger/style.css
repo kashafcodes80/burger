@@ -1,0 +1,136 @@
+body {
+  background: #fff7ec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: sans-serif;
+}
+
+.food-scene {
+  position: relative;
+  animation: rotateScene 4s linear infinite;
+}
+
+.burger-loader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 100px;
+  animation: bounce 1.5s infinite ease-in-out;
+  z-index: 2;
+}
+
+.bun, .lettuce, .patty {
+  width: 100px;
+  height: 20px;
+  border-radius: 15px;
+  margin: 5px 0;
+  position: relative;
+  animation: stack 1.5s infinite;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.bun.top {
+  background: #d2691e;
+  animation-delay: 0s;
+}
+
+.lettuce {
+  background: #7cfc00;
+  animation-delay: 0.2s;
+}
+
+.patty {
+  background: #8b4513;
+  animation-delay: 0.4s;
+}
+
+.bun.bottom {
+  background: #d2691e;
+  height: 18px;
+  animation-delay: 0.6s;
+}
+
+.fries-box {
+  position: absolute;
+  left: 110px;
+  top: 30px;
+  width: 30px;
+  height: 50px;
+  background: #ffcc00;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  padding: 3px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+.fries {
+  width: 6px;
+  height: 20px;
+  background: #f4a100;
+  border-radius: 2px;
+  animation: fry-wiggle 1s infinite ease-in-out alternate;
+}
+
+.fries:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.fries:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.plate {
+  position: absolute;
+  top: 80px;
+  left: -20px;
+  width: 160px;
+  height: 20px;
+  background: #ddd;
+  border-radius: 50%;
+  z-index: 1;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+@keyframes stack {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-10px);
+    opacity: 0.7;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fry-wiggle {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes rotateScene {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
